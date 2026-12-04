@@ -85,6 +85,15 @@ const update = (w) => {
 const draw = (w) => {
   r.BeginDrawing();
   r.ClearBackground(COLORS.background);
+  const gameStat = {
+    x: w.grid.startX,
+    y: w.grid.startY + w.grid.height + 20,
+    width: w.grid.width,
+    height: 50,
+  }
+
+  r.DrawRectangleRounded(gameStat, 0.2, 4, r.RAYWHITE);
+  r.DrawText(`SCORE:${w.game.score}`, gameStat.x + 10, gameStat.y + 12, 30, r.BLACK);
 
   drawGrid(w.grid, w.coloredGrid);
 
