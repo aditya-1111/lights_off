@@ -121,6 +121,9 @@ const draw = (w) => {
   drawGrid(w.grid, w.coloredGrid);
 
   r.EndDrawing();
+  if (r.IsKeyPressed(r.KEY_SPACE)) {
+    r.TakeScreenshot("h1.png");
+  }
 };
 
 const teardown = function () {
