@@ -34,14 +34,22 @@ const setup = function () {
     width: (60 / 100) * screen.height,
     height: (60 / 100) * screen.height,
   };
+
   grid.cellWidth = grid.width / 5;
   grid.cellHeight = grid.height / 5;
 
+
   r.SetTraceLogLevel(r.LOG_NONE);
+  r.InitAudioDevice();
+
+  const sounds = {
+    clickSound: r.LoadSound("./audio/onOrOff.wav"),
+    levelCleared: r.LoadSound("./audio/level-up.mp3"),
+  }
   r.InitWindow(screen.width, screen.height, screen.title);
   r.SetTargetFPS(screen.fps);
 
-  return { screen, grid, coloredGrid, initial, gridConfig, game };
+  return { screen, grid, coloredGrid, initial, gridConfig, game, sounds };
 };
 
 const hasLevelFinished = (initial) => {
@@ -52,10 +60,13 @@ const handleNextState = (w) => {
   {
     const pos = getGridPos(w.grid);
     if (g.isInRange(pos)) {
+      r.PlaySound(w.sounds.clickSound)
       w.game.moves++;
       w.initial = getNextState(pos, w.initial);
     }
     if (hasLevelFinished(w.initial)) {
+      r.PlaySound(w.sounds.levelCleared);
+      r.DrawText("level cleared", 10, 10, 50, r.WHITE);
       w.game.score++;
       reset(w);
     }
