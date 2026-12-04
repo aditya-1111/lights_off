@@ -19,6 +19,23 @@ const drawGrid = (grid) => {
   }
 }
 
+const isInRange = (row, col) => {
+  return row >= 0 && row < 5 && col >= 0 && col < 5;
+}
+
+const getGridPos = (grid) => {
+  const mouse = {
+    x: r.GetMouseX(),
+    y: r.GetMouseY(),
+  }
+  if (r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) {
+    const gridPos = {
+      row: Math.floor((mouse.y - grid.startY) / grid.cellHeight),
+      col: Math.floor((mouse.x - grid.startX) / grid.cellWidth),
+    }
+  }
+}
+
 module.exports = {
-  drawGrid,
+  drawGrid, getGridPos,
 }

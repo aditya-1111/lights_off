@@ -1,5 +1,5 @@
 const r = require("raylib");
-const { drawGrid } = require("./grid_utils");
+const { drawGrid, getGridPos } = require("./grid_utils");
 
 const running = function () {
   return !r.WindowShouldClose();
@@ -7,8 +7,8 @@ const running = function () {
 
 const setup = function () {
   const screen = {
-    width: 100,
-    height: 100,
+    width: 400,
+    height: 400,
     title: "Lights Out",
     fps: 60,
   };
@@ -30,8 +30,8 @@ const setup = function () {
   return { screen, grid };
 };
 
-const update = function ({ screen }) {
-  // change the state
+const update = ({ screen, grid }) => {
+  getGridPos(grid);
 };
 
 const draw = function ({ screen, grid }) {
