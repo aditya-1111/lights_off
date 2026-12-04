@@ -65,7 +65,6 @@ const handleNextState = (w) => {
     }
     if (hasLevelFinished(w.initial)) {
       r.PlaySound(w.sounds.levelCleared);
-      r.DrawText("level cleared", 10, 10, 50, r.WHITE);
       w.game.score++;
       reset(w);
     }
@@ -129,6 +128,9 @@ const draw = (w) => {
   drawGrid(w.grid, w.coloredGrid);
 
   r.EndDrawing();
+  if (r.IsKeyPressed(r.KEY_SPACE)) {
+    r.TakeScreenshot("h1.png");
+  }
 };
 
 const teardown = function () {
