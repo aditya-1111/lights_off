@@ -8,8 +8,8 @@ const setup = function () {
   const screen = {
     width: 800,
     height: 800,
-    title: "",
-    fps: 50,
+    title: "Lights Out",
+    fps: 60,
   };
 
   r.SetTraceLogLevel(r.LOG_NONE);
