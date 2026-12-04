@@ -9,8 +9,8 @@ const drawCell = (row, col, grid, coloredGrid) => {
     height: grid.cellHeight,
   };
 
-  r.DrawRectangleRec(cell, coloredGrid[row][col]);
-  r.DrawRectangleLinesEx(cell, 0.7, r.BLACK);
+  r.DrawRectangleRounded(cell, 0.2, 4, coloredGrid[row][col]);
+  r.DrawRectangleLinesEx(cell, 1, r.WHITE);
 };
 
 const drawGrid = (grid, coloredGrid) => {
