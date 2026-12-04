@@ -3,8 +3,8 @@ const g = require("./geometry");
 
 const drawCell = (row, col, grid, coloredGrid) => {
   const cell = {
-    x: grid.startY + col * grid.cellHeight,
-    y: grid.startX + row * grid.cellWidth,
+    x: grid.startX + col * grid.cellHeight,
+    y: grid.startY + row * grid.cellWidth,
     width: grid.cellWidth,
     height: grid.cellHeight,
   };

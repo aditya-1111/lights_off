@@ -11,8 +11,8 @@ const running = function () {
 
 const setup = function () {
   const screen = {
-    width: 800,
-    height: 800,
+    width: 1200,
+    height: 900,
     title: "Lights Off",
     fps: 60,
   };
@@ -26,12 +26,14 @@ const setup = function () {
   const initial = getInitialGrid(gridConfig);
   const coloredGrid = generateColorGrid(initial);
 
-  const offset = 10 / 100;
+  const offsetY = 20 / 100;
+  const offsetX = 27 / 100;
+
   const grid = {
-    startX: offset * screen.width,
-    startY: offset * screen.height,
-    width: (80 / 100) * screen.width,
-    height: (80 / 100) * screen.width,
+    startX: offsetX * screen.width,
+    startY: offsetY * screen.height,
+    width: (60 / 100) * screen.height,
+    height: (60 / 100) * screen.height,
   };
   grid.cellWidth = grid.width / 5;
   grid.cellHeight = grid.height / 5;
