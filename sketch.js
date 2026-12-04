@@ -1,5 +1,5 @@
 const r = require("raylib");
-const { getInitialGrid, isAnyTrue } = require("./initial");
+const { getInitialGrid, isAnyTrue, reset, restart } = require("./initial");
 const g = require("./geometry");
 const { getNextState } = require("./utils");
 const { generateColorGrid } = require("./color");
@@ -20,7 +20,7 @@ const setup = function () {
   const game = {
     score: 0,
     moves: 0,
-  }
+  };
 
   const gridConfig = Array.from({ length: 5 }, () => Array(5).fill(false));
   const initial = getInitialGrid(gridConfig);
@@ -44,8 +44,8 @@ const setup = function () {
 };
 
 const hasLevelFinished = (initial) => {
-  return !isAnyTrue(initial)
-}
+  return !isAnyTrue(initial);
+};
 
 const handleNextState = (w) => {
   {
@@ -56,13 +56,26 @@ const handleNextState = (w) => {
     }
     if (hasLevelFinished(w.initial)) {
       w.game.score++;
-      w.initial = getInitialGrid(w.gridConfig);
+      reset(w);
     }
   }
   return generateColorGrid(w.initial);
-}
+};
 
 const update = (w) => {
+  if (r.IsKeyPressed(r.KEY_R)) {
+    reset(w);
+    w.coloredGrid = handleNextState(w);
+  }
+
+  if (
+    r.IsKeyPressed(r.KEY_RIGHT_CONTROL) ||
+    r.IsKeyPressed(r.KEY_LEFT_CONTROL)
+  ) {
+    restart(w);
+    w.coloredGrid = handleNextState(w);
+  }
+
   if (r.IsGestureDetected(r.GESTURE_TAP)) {
     w.coloredGrid = handleNextState(w);
   }
@@ -88,4 +101,3 @@ module.exports = {
   draw,
   teardown,
 };
-

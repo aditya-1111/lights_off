@@ -26,4 +26,17 @@ const getInitialGrid = (grid) => {
   return getInitialGrid(grid);
 };
 
-module.exports = { getInitialGrid, isAnyTrue };
+const reset = (w) => {
+  const gridConfig = Array.from({ length: 5 }, () => Array(5).fill(false));
+  w.game.moves = 0;
+  w.initial = getInitialGrid(gridConfig);
+};
+
+const restart = (w) => {
+  const gridConfig = Array.from({ length: 5 }, () => Array(5).fill(false));
+  w.game.score = 0;
+  w.game.moves = 0;
+  w.initial = getInitialGrid(gridConfig);
+};
+
+module.exports = { getInitialGrid, isAnyTrue, reset, restart };
