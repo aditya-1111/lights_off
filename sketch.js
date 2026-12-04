@@ -38,14 +38,13 @@ const setup = function () {
   grid.cellWidth = grid.width / 5;
   grid.cellHeight = grid.height / 5;
 
-
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitAudioDevice();
 
   const sounds = {
     clickSound: r.LoadSound("./audio/onOrOff.wav"),
     levelCleared: r.LoadSound("./audio/level-up.mp3"),
-  }
+  };
   r.InitWindow(screen.width, screen.height, screen.title);
   r.SetTargetFPS(screen.fps);
 
@@ -60,7 +59,7 @@ const handleNextState = (w) => {
   {
     const pos = getGridPos(w.grid);
     if (g.isInRange(pos)) {
-      r.PlaySound(w.sounds.clickSound)
+      r.PlaySound(w.sounds.clickSound);
       w.game.moves++;
       w.initial = getNextState(pos, w.initial);
     }
@@ -116,6 +115,14 @@ const draw = (w) => {
     gameStat.x + 410,
     gameStat.y + 12,
     30,
+    COLORS.text,
+  );
+  r.DrawText(`RESET (R)`, gameStat.x, gameStat.y + 100, 20, COLORS.text);
+  r.DrawText(
+    `RESTART (CTRL)`,
+    gameStat.x + 380,
+    gameStat.y + 100,
+    20,
     COLORS.text,
   );
 
