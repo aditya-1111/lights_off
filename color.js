@@ -5,7 +5,7 @@ const COLORS = {
   lightOff: { r: 30, g: 41, b: 59, a: 255 },
   background: { r: 30, g: 41, b: 59, a: 255 },
   border: { r: 51, g: 65, b: 85, a: 255 },
-  text: { r: 248, g: 250, b: 252, a: 255 },
+  text: { r: 248, g: 250, b: 252, a: 200 },
 };
 
 const palette = {
