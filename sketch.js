@@ -17,6 +17,11 @@ const setup = function () {
     fps: 60,
   };
 
+  const game = {
+    score: 0,
+    moves: 0,
+  }
+
   const gridConfig = Array.from({ length: 5 }, () => Array(5).fill(false));
   const initial = getInitialGrid(gridConfig);
   const coloredGrid = generateColorGrid(initial);
@@ -35,16 +40,22 @@ const setup = function () {
   r.InitWindow(screen.width, screen.height, screen.title);
   r.SetTargetFPS(screen.fps);
 
-  return { screen, grid, coloredGrid, initial, gridConfig };
+  return { screen, grid, coloredGrid, initial, gridConfig, game };
 };
+
+const hasLevelFinished = (initial) => {
+  return !isAnyTrue(initial)
+}
 
 const handleNextState = (w) => {
   {
     const pos = getGridPos(w.grid);
     if (g.isInRange(pos)) {
+      w.game.moves++;
       w.initial = getNextState(pos, w.initial);
     }
-    if (!isAnyTrue(w.initial)) {
+    if (hasLevelFinished(w.initial)) {
+      w.game.score++;
       w.initial = getInitialGrid(w.gridConfig);
     }
   }
