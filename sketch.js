@@ -100,11 +100,23 @@ const draw = (w) => {
     y: w.grid.startY + w.grid.height + 20,
     width: w.grid.width,
     height: 50,
-  }
+  };
 
   r.DrawRectangleRounded(gameStat, 0.2, 4, COLORS.background);
-  r.DrawText(`SCORE:${w.game.score}`, gameStat.x, gameStat.y + 12, 30, COLORS.text);
-  r.DrawText(`MOVES:${w.game.moves}`, gameStat.x + 410, gameStat.y + 12, 30, COLORS.text);
+  r.DrawText(
+    `SCORE:${w.game.score}`,
+    gameStat.x,
+    gameStat.y + 12,
+    30,
+    COLORS.text,
+  );
+  r.DrawText(
+    `MOVES:${w.game.moves}`,
+    gameStat.x + 410,
+    gameStat.y + 12,
+    30,
+    COLORS.text,
+  );
 
   drawGrid(w.grid, w.coloredGrid);
 
