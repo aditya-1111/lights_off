@@ -1,5 +1,6 @@
 const r = require("raylib");
 const g = require("./geometry");
+const { COLORS } = require("./color");
 
 const drawCell = (row, col, grid, coloredGrid) => {
   const cell = {
@@ -10,7 +11,7 @@ const drawCell = (row, col, grid, coloredGrid) => {
   };
 
   r.DrawRectangleRounded(cell, 0.2, 4, coloredGrid[row][col]);
-  r.DrawRectangleLinesEx(cell, 1, r.WHITE);
+  r.DrawRectangleRoundedLines(cell, 0.2, 0, 2, COLORS.border);
 };
 
 const drawGrid = (grid, coloredGrid) => {

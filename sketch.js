@@ -2,9 +2,8 @@ const r = require("raylib");
 const { getInitialGrid, isAnyTrue, reset, restart } = require("./initial");
 const g = require("./geometry");
 const { getNextState } = require("./utils");
-const { generateColorGrid } = require("./color");
+const { generateColorGrid, COLORS } = require("./color");
 const { drawGrid, getGridPos } = require("./grid_utils");
-
 const running = function () {
   return !r.WindowShouldClose();
 };
@@ -85,7 +84,7 @@ const update = (w) => {
 
 const draw = (w) => {
   r.BeginDrawing();
-  r.ClearBackground(r.WHITE);
+  r.ClearBackground(COLORS.background);
 
   drawGrid(w.grid, w.coloredGrid);
 
