@@ -1,5 +1,5 @@
 const r = require("raylib");
-const { getInitialGrid } = require("./initial");
+const { getInitialGrid, isAnyTrue } = require("./initial");
 const g = require("./geometry");
 const { getNextState } = require("./utils");
 const { generateColorGrid } = require("./color");
@@ -35,20 +35,29 @@ const setup = function () {
   r.InitWindow(screen.width, screen.height, screen.title);
   r.SetTargetFPS(screen.fps);
 
-  return { screen, grid, coloredGrid, initial };
+  return { screen, grid, coloredGrid, initial, gridConfig };
 };
 
-const update = (w) => {
-  if (r.IsGestureDetected(r.GESTURE_TAP)) {
+const handleNextState = (w) => {
+  {
     const pos = getGridPos(w.grid);
     if (g.isInRange(pos)) {
       w.initial = getNextState(pos, w.initial);
-      w.coloredGrid = generateColorGrid(w.initial);
     }
+    if (!isAnyTrue(w.initial)) {
+      w.initial = getInitialGrid(w.gridConfig);
+    }
+  }
+  return generateColorGrid(w.initial);
+}
+
+const update = (w) => {
+  if (r.IsGestureDetected(r.GESTURE_TAP)) {
+    w.coloredGrid = handleNextState(w);
   }
 };
 
-const draw = function (w) {
+const draw = (w) => {
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
@@ -68,3 +77,4 @@ module.exports = {
   draw,
   teardown,
 };
+

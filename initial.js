@@ -26,4 +26,4 @@ const getInitialGrid = (grid) => {
   return getInitialGrid(grid);
 };
 
-module.exports = { getInitialGrid };
+module.exports = { getInitialGrid, isAnyTrue };
