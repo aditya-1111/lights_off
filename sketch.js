@@ -1,4 +1,6 @@
 const r = require("raylib");
+const { getInitialGrid } = require("./initial");
+const { generateColorGrid } = require("./color");
 const { drawGrid, getGridPos } = require("./grid_utils");
 
 const running = function () {
@@ -7,11 +9,15 @@ const running = function () {
 
 const setup = function () {
   const screen = {
-    width: 400,
-    height: 400,
+    width: 800,
+    height: 800,
     title: "Lights Out",
     fps: 60,
   };
+
+  const gridConfig = Array.from({ length: 5 }, () => Array(5).fill(false));
+  const initial = getInitialGrid(gridConfig);
+  const coloredGrid = generateColorGrid(initial);
 
   const offset = 10 / 100;
   const grid = {
@@ -27,18 +33,19 @@ const setup = function () {
   r.InitWindow(screen.width, screen.height, screen.title);
   r.SetTargetFPS(screen.fps);
 
-  return { screen, grid };
+  return { screen, grid, coloredGrid };
 };
 
 const update = ({ screen, grid }) => {
   getGridPos(grid);
 };
 
-const draw = function ({ screen, grid }) {
+const draw = function ({ screen, grid, coloredGrid }) {
+
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
-  drawGrid(grid);
+  drawGrid(grid, coloredGrid);
 
   r.EndDrawing();
 };

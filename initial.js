@@ -7,8 +7,8 @@ const isAnyTrue = (grid) => {
   });
 };
 
-const getInitialState = (grid) => {
-  const totalPresses = getRandom(1, 4);
+const getInitialGrid = (grid) => {
+  const totalPresses = getRandom(1, 7);
 
   for (let press = 0; press < totalPresses; press++) {
     const position = {
@@ -23,7 +23,7 @@ const getInitialState = (grid) => {
     return grid;
   }
 
-  getInitialState(grid);
+  return getInitialGrid(grid);
 };
 
-module.exports = { getInitialState };
+module.exports = { getInitialGrid };

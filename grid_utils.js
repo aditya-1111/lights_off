@@ -1,21 +1,22 @@
 const r = require("raylib");
 const g = require("./geometry");
 
-const drawCell = (row, col, grid) => {
+const drawCell = (row, col, grid, coloredGrid) => {
   const cell = {
     x: grid.startX + row * grid.cellWidth,
     y: grid.startY + col * grid.cellHeight,
     width: grid.cellWidth,
     height: grid.cellHeight,
   };
-  r.DrawRectangleRec(cell, r.YELLOW);
+
+  r.DrawRectangleRec(cell, coloredGrid[row][col]);
   r.DrawRectangleLinesEx(cell, 0.7, r.BLACK);
 };
 
-const drawGrid = (grid) => {
+const drawGrid = (grid, coloredGrid) => {
   for (let row = 0; row < 5; row++) {
     for (let col = 0; col < 5; col++) {
-      drawCell(row, col, grid);
+      drawCell(row, col, grid, coloredGrid);
     }
   }
 };
