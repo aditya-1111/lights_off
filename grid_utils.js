@@ -26,12 +26,12 @@ const getGridPos = (grid) => {
     x: r.GetMouseX(),
     y: r.GetMouseY(),
   };
-  if (r.IsMouseButtonPressed(r.MOUSE_BUTTON_LEFT)) {
-    const gridPos = {
-      row: Math.floor((mouse.y - grid.startY) / grid.cellHeight),
-      col: Math.floor((mouse.x - grid.startX) / grid.cellWidth),
-    };
-  }
+  const gridPos = {
+    row: Math.floor((mouse.y - grid.startY) / grid.cellHeight),
+    col: Math.floor((mouse.x - grid.startX) / grid.cellWidth),
+  };
+
+  return gridPos;
 };
 
 module.exports = {
