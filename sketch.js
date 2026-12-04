@@ -66,7 +66,7 @@ const handleNextState = (w) => {
 const update = (w) => {
   if (r.IsKeyPressed(r.KEY_R)) {
     reset(w);
-    w.coloredGrid = handleNextState(w);
+    w.coloredGrid = generateColorGrid(w.initial);
   }
 
   if (
@@ -74,7 +74,7 @@ const update = (w) => {
     r.IsKeyPressed(r.KEY_LEFT_CONTROL)
   ) {
     restart(w);
-    w.coloredGrid = handleNextState(w);
+    w.coloredGrid = generateColorGrid(w.initial);
   }
 
   if (r.IsGestureDetected(r.GESTURE_TAP)) {
@@ -92,8 +92,9 @@ const draw = (w) => {
     height: 50,
   }
 
-  r.DrawRectangleRounded(gameStat, 0.2, 4, r.RAYWHITE);
-  r.DrawText(`SCORE:${w.game.score}`, gameStat.x + 10, gameStat.y + 12, 30, r.BLACK);
+  r.DrawRectangleRounded(gameStat, 0.2, 4, COLORS.background);
+  r.DrawText(`SCORE:${w.game.score}`, gameStat.x, gameStat.y + 12, 30, COLORS.text);
+  r.DrawText(`MOVES:${w.game.moves}`, gameStat.x + 410, gameStat.y + 12, 30, COLORS.text);
 
   drawGrid(w.grid, w.coloredGrid);
 
