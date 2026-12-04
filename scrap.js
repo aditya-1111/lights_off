@@ -1,16 +1,11 @@
-const changeAffectCellState = (affectedCells, grid) => {
-  for (let i = 0; i < affectedCells.length; i++) {
-    const [row, col] = affectedCells[i];
-    grid[row][col] = !grid[row][col];
-  }
+const { getInitialState } = require("./initial");
+const { getNextState } = require("./utils");
 
-  return grid;
-};
+const grid = Array.from({ length: 5 }, () => Array(5).fill(false));
+// grid[2][2] = true;
+const position = { row: 0, col: 4 };
 
-const getNextState = (position, grid) => {
-  const cellsToToggle = getAffectedCells(position, grid);
+// console.log("Next State: ", getNextState(position, grid));
+// console.log(grid);
 
-  return changeAffectCellState(cellsToToggle, grid);
-};
-
-// module.exports = { getNextState };
+console.log(getInitialState(grid));
