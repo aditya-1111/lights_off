@@ -66,7 +66,6 @@ const handleNextState = (w) => {
     }
     if (hasLevelFinished(w.initial)) {
       r.PlaySound(w.sounds.levelCleared);
-      r.DrawText("level cleared", 10, 10, 50, r.WHITE);
       w.game.score++;
       reset(w);
     }
