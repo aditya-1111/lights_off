@@ -13,7 +13,7 @@ const setup = function () {
   const screen = {
     width: 800,
     height: 800,
-    title: "Lights Out",
+    title: "Lights Off",
     fps: 60,
   };
 
@@ -27,7 +27,7 @@ const setup = function () {
     startY: offset * screen.height,
     width: (80 / 100) * screen.width,
     height: (80 / 100) * screen.width,
-  }
+  };
   grid.cellWidth = grid.width / 5;
   grid.cellHeight = grid.height / 5;
 
@@ -39,19 +39,16 @@ const setup = function () {
 };
 
 const update = (w) => {
-
   if (r.IsGestureDetected(r.GESTURE_TAP)) {
     const pos = getGridPos(w.grid);
     if (g.isInRange(pos)) {
       w.initial = getNextState(pos, w.initial);
       w.coloredGrid = generateColorGrid(w.initial);
-    };
+    }
   }
-
 };
 
 const draw = function (w) {
-
   r.BeginDrawing();
   r.ClearBackground(r.WHITE);
 
