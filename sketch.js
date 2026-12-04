@@ -43,10 +43,8 @@ const update = (w) => {
   if (r.IsGestureDetected(r.GESTURE_TAP)) {
     const pos = getGridPos(w.grid);
     if (g.isInRange(pos)) {
-      console.log(w.initial);
       w.initial = getNextState(pos, w.initial);
       w.coloredGrid = generateColorGrid(w.initial);
-      console.log(w.initial);
     };
   }
 
