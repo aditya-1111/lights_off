@@ -10,7 +10,7 @@ const getAffectedCells = (position, grid) => {
   ];
 
   const neighbours = directions.filter(([x, y]) => {
-    if (x < 0 || x >= grid.length || y < 0 || y > grid[x].length) {
+    if (x < 0 || x >= grid.length || y < 0 || y >= grid[x].length) {
       return false;
     }
     return true;
@@ -18,3 +18,20 @@ const getAffectedCells = (position, grid) => {
 
   return [clickedCell, ...neighbours];
 };
+
+const changeAffectCellState = (affectedCells, grid) => {
+  for (let i = 0; i < affectedCells.length; i++) {
+    const [row, col] = affectedCells[i];
+    grid[row][col] = !grid[row][col];
+  }
+
+  return grid;
+};
+
+const getNextState = (position, grid) => {
+  const cellsToToggle = getAffectedCells(position, grid);
+
+  return changeAffectCellState(cellsToToggle, grid);
+};
+
+module.exports = { getNextState };

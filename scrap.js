@@ -1,2 +1,16 @@
-const grid = Array.from({ length: 5 }, () => Array(5).fill(0));
-const position = { row: 2, col: 2 };
+const changeAffectCellState = (affectedCells, grid) => {
+  for (let i = 0; i < affectedCells.length; i++) {
+    const [row, col] = affectedCells[i];
+    grid[row][col] = !grid[row][col];
+  }
+
+  return grid;
+};
+
+const getNextState = (position, grid) => {
+  const cellsToToggle = getAffectedCells(position, grid);
+
+  return changeAffectCellState(cellsToToggle, grid);
+};
+
+// module.exports = { getNextState };
